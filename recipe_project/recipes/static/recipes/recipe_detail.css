@@ -1,0 +1,86 @@
+.detail-card {
+  max-width: 850px;
+  margin: 40px auto;
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.detail-card h1 {
+  text-align: center;
+  color: #e65100;
+}
+
+.detail-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.detail-section {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.detail-section h3 {
+  color: #e65100;
+}
+
+.ingredient-tag {
+  display: inline-block;
+  background: #fff3e0;
+  border: 1px solid #ffcc80;
+  padding: 8px 14px;
+  margin: 5px;
+  border-radius: 20px;
+}
+
+.nutrition-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nutrition-table th,
+.nutrition-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.nutrition-table th {
+  background: #ffe0b2;
+}
+
+.detail-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px; /* 按钮之间的距离 */
+  margin-top: 30px;
+}
+
+.delete-btn {
+  background: #d32f2f;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.delete-btn:hover {
+  background: #b71c1c;
+}
+
+.recipe-description {
+  line-height: 1.8;
+
+  font-size: 20px;
+
+  color: #555;
+
+  text-align: justify;
+}

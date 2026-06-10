@@ -1,0 +1,87 @@
+.delete-card {
+  max-width: 550px;
+  margin: 80px auto;
+  background: white;
+  padding: 35px;
+  border-radius: 16px;
+  text-align: center;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.delete-card h1 {
+  color: #d32f2f;
+  margin-bottom: 20px;
+}
+
+.warning-text {
+  font-size: 18px;
+  color: #555;
+}
+
+.recipe-name {
+  margin-top: 20px;
+  color: #333;
+  font-style: italic;
+}
+
+.note {
+  margin-top: 15px;
+  color: #888;
+  font-size: 14px;
+}
+
+.button-group {
+  margin-top: 30px;
+
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.delete-btn {
+  background: #d32f2f;
+  color: white;
+
+  border: none;
+
+  padding: 12px 24px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 18px;
+
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  background: #b71c1c;
+
+  transform: translateY(-2px);
+}
+
+.cancel-btn {
+  display: inline-block;
+
+  background: #e0e0e0;
+
+  color: #333;
+
+  padding: 12px 24px;
+
+  border-radius: 10px;
+
+  text-decoration: none;
+
+  transition: 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #cfcfcf;
+
+  text-decoration: none;
+
+  transform: translateY(-2px);
+}

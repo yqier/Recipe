@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Recipe Home</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'recipes/common.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'recipes/home.css' %}" />
+  </head>
+
+  <body>
+    <div class="header">
+      <h1>Recipe Catalog</h1>
+      <p>Simple recipe collection project</p>
+
+      <a class="button" href="/recipes/">All Recipes</a>
+
+      <a class="button" href="/add/">Add Recipe</a>
+    </div>
+
+    <div class="content">
+      <h2>Latest Recipes</h2>
+
+      {% for r in recipes %}
+
+      <div class="recipe-box">
+        <img src="{{ r.image.url }}" width="200" />
+
+        <h3>{{ r.title }}</h3>
+
+        <p>{{ r.description|truncatewords:15 }}</p>
+
+        <p>
+          Time: {{ r.cooking_time }} min <br />
+          Difficulty: {{ r.difficulty }}
+        </p>
+
+        <a href="/recipes/{{ r.id }}/">View</a>
+      </div>
+
+      <hr />
+
+      {% endfor %}
+    </div>
+  </body>
+</html>

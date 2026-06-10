@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ recipe.title }}</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'recipes/common.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'recipes/recipe_detail.css' %}" />
+  </head>
+
+  <body>
+    <div class="detail-card">
+      <h1>{{ recipe.title }}</h1>
+
+      <img
+        src="{{ recipe.image.url }}"
+        class="detail-image"
+        alt="{{ recipe.title }}"
+      />
+
+      <div class="detail-section">
+        <h3>Description</h3>
+
+        <p class="recipe-description">{{ recipe.description }}</p>
+      </div>
+
+      <div class="detail-section">
+        <h3>Recipe Information</h3>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <h4>Cooking Time</h4>
+
+            <p>
+              {% if hours > 0 %} {{ hours }} h {% endif %} {{ minutes }} min
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h4>Difficulty</h4>
+
+            <p>{{ recipe.get_difficulty_display }}</p>
+          </div>
+
+          <div class="info-box">
+            <h4>Vegetarian</h4>
+
+            <p>{% if recipe.is_vegetarian %} Yes {% else %} No {% endif %}</p>
+          </div>
+
+          <div class="info-box">
+            <h4>Category</h4>
+            <p>{{ recipe.category.name }}</p>
+          </div>
+
+          <div class="info-box">
+            <h4>Created</h4>
+
+            <p>{{ recipe.created_at }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Ingredients</h3>
+
+        <div class="ingredient-list">
+          {% for i in recipe.ingredients.all %}
+          <span class="ingredient-tag"> {{ i.name }} </span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Nutrition Information</h3>
+
+        <table class="nutrition-table">
+          <tr>
+            <th>Calories</th>
+            <th>Protein</th>
+            <th>Fat</th>
+            <th>Carbohydrates</th>
+          </tr>
+
+          <tr>
+            <td>{{ recipe.nutritioninfo.calories }} kcal</td>
+            <td>{{ recipe.nutritioninfo.protein }} g</td>
+            <td>{{ recipe.nutritioninfo.fat }} g</td>
+            <td>{{ recipe.nutritioninfo.carbohydrates }} g</td>
+          </tr>
+        </table>
+
+        <p class="nutrition-note">
+          <strong>Note:</strong>
+          {{ recipe.nutritioninfo.note }}
+        </p>
+      </div>
+
+      <div class="detail-buttons">
+        <a class="button" href="/recipes/"> Back to Recipes </a>
+
+        <a class="button" href="/add/"> Add Recipe </a>
+
+        <a class="button" href="/recipes/{{ recipe.id }}/edit/"> Edit </a>
+
+        <a class="button" href="/recipes/{{ recipe.id }}/delete/"> Delete </a>
+
+        <a class="button" href="/"> Home </a>
+      </div>
+    </div>
+  </body>
+</html>

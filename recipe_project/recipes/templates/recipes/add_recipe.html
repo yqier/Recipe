@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Recipe</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'recipes/common.css' %}" />
+    <link rel="stylesheet" href="{% static 'recipes/add_recipe.css' %}" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1 class="title">Add New Recipe</h1>
+
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          {% if form.errors %}
+            <div class="error-box">
+              <strong>Please correct the following errors:</strong>
+
+              <ul>
+                {% for field in form %}
+                  {% for error in field.errors %}
+                    <li>{{ field.label }}: {{ error }}</li>
+                  {% endfor %}
+                {% endfor %}
+
+                {% for error in form.non_field_errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          <div class="form-section">
+            <h3 class="section-title">Basic Information</h3>
+
+            <div class="form-group">
+              <label>Title</label>
+              {{ form.title }}
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              {{ form.description }}
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Cooking Time (min)</label>
+                {{ form.cooking_time }} {% if form.cooking_time.errors %}
+                <div class="error-message">{{ form.cooking_time.errors }}</div>
+                {% endif %}
+              </div>
+
+              <div class="form-group">
+                <label>Difficulty</label>
+                {{ form.difficulty }}
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              {{ form.is_vegetarian }}
+
+              <label for="{{ form.is_vegetarian.id_for_label }}">
+                Vegetarian Recipe
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="section-title">Media</h3>
+
+            <div class="form-group">
+              <label>Recipe Image</label>
+              {{ form.image }}
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="section-title">Chef & Ingredients</h3>
+
+            <div class="form-group">
+              <label>Category</label>
+              {{ form.category }} {% for error in form.category.errors %}
+              <div class="error-message">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="form-group">
+              <label>Other Category</label>
+              {{ form.other_category }} 
+              
+              <p>
+                {% for error in form.other_category.errors %}
+                  <div class="field-error">{{ error }}</div>
+                {% endfor %}
+              </p>
+
+              <small class="hint"> If the category is not listed </small>
+            </div>
+
+            <div class="form-group">
+              <label>Ingredients</label>
+              {{ form.ingredients }} {% for error in form.ingredients.errors %}
+              <div class="error-message">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="form-group">
+              <label>Other Ingredients</label>
+              {{ form.other_ingredients }}
+
+              <p>
+                {% for error in form.other_ingredients.errors %}
+                  <div class="field-error">
+                      {{ error }}
+                  </div>
+                {% endfor %}
+              </p>
+              <small class="hint">
+                Separate multiple ingredients with commas
+              </small>
+            </div>
+          </div>
+
+          <div class="form-section nutrition-section">
+            <h3 class="section-title">Nutrition Information</h3>
+
+            <div class="nutrition-grid">
+              <div class="form-group">
+                <label>Calories (kcal)</label>
+                {{ form.calories }} {% for error in form.calories.errors %}
+                <div class="error-message">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="form-group">
+                <label>Protein (g)</label>
+                {{ form.protein }} {% for error in form.protein.errors %}
+                <div class="error-message">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="form-group">
+                <label>Fat (g)</label>
+                {{ form.fat }}{% for error in form.fat.errors %}
+                <div class="error-message">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="form-group">
+                <label>Carbohydrates (g)</label>
+                {{ form.carbohydrates }}
+                
+                <p>
+                  {% for error in form.carbohydrates.errors %}
+                    <div class="error-message">{{ error }}</div>
+                  {% endfor %}
+              </p>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn">Save Recipe</button>
+        </form>
+
+        <a href="/recipes/" class="back">← Back to list</a>
+      </div>
+    </div>
+  </body>
+</html>
